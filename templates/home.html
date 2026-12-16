@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<section class="hero"><h1>Farm-to-Buyer Direct: Fresh, Local, Fair.</h1>
+<form action="/shop"><input name="q" placeholder="Search vegetables, fruits, grains..."><button>Find Produce</button></form></section>
+<h2>Today's Harvest from Local Farms</h2><div class="grid">{% for p in prods %}{% include "_card.html" %}{% endfor %}</div>
+<h2>How It Works</h2><div class="grid"><div class="card">1. Farmers list produce</div><div class="card">2. Buyers order direct</div><div class="card">3. Fair prices &amp; fast delivery</div></div>
+<h2>Meet Our Farmers</h2><div class="grid">{% for f in farmers %}<div class="card">👨‍🌾 <b>{{f.name}}</b><br><small>{{f.address}} · <a href="{{gdir(f.lat,f.lng)}}" target="_blank">Get directions</a></small></div>{% endfor %}</div>
+{% endblock %}

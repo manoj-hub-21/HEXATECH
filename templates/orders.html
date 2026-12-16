@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<h1>My Orders</h1><table><tr><th>#</th><th>Farmer</th><th>Total</th><th>Payment</th><th>Status</th><th>Farm</th></tr>
+{% for o in orders %}<tr><td>{{o.id}}</td><td>{{o.fname}}</td><td>₹{{o.total}}</td><td>{{o.payment}}</td><td><span class="pill">{{o.status}}</span></td><td><a href="{{gmap(o.flat,o.flng)}}" target="_blank">Maps</a></td></tr>{% endfor %}</table>
+{% endblock %}

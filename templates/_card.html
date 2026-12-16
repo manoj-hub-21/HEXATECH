@@ -1,0 +1,3 @@
+<div class="card"><div class="ic">{{pic(p)}}</div><h3>{{p.name}}</h3>
+<small>📍 {{p.faddr}} · <a href="{{gmap(p.lat,p.lng)}}" target="_blank">View farm on Maps</a><br>by {{p.fname}}</small>
+<div class="row"><b>₹{{'%g'%p.price}}/kg</b><form method="post" action="/cart/add/{{p.id}}"><input type="number" name="qty" value="1" min="1" max="{{p.stock}}"><button>Add</button></form></div></div>

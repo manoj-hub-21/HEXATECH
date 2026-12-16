@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}
+<h1>Order Summary</h1>
+{% if items %}<table>{% for p,n in items %}<tr><td>{{pic(p,True)}} {{p.name}}</td><td>{{n}} kg</td><td>₹{{'%g'%(p.price*n)}}</td><td><a href="/cart/remove/{{p.id}}">Remove</a></td></tr>{% endfor %}</table>
+<p>Subtotal: <b>₹{{'%g'%sub}}</b> (+ 2% handling + delivery fee)</p>
+{% if me and me.role in ('consumer','bulk') %}
+<form method="post" action="/checkout" class="box"><label>Delivery address<input name="address" value="{{me.address}}"></label>
+<h3>Delivery</h3><label><input type="radio" name="delivery" value="standard" checked> Standard ₹80</label><label><input type="radio" name="delivery" value="express"> Express ₹150</label>
+<h3>Payment</h3><label><input type="radio" name="payment" value="upi" checked> UPI (demo)</label><label><input type="radio" name="payment" value="card"> Cards / Netbanking (demo)</label><label><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+<button>Place Order</button></form>{% else %}<p><a href="/login">Log in as a buyer</a> to place your order.</p>{% endif %}
+{% else %}<p>Your cart is empty. <a href="/shop">Browse produce</a></p>{% endif %}
+{% endblock %}

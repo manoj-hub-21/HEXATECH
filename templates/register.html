@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}
+<form method="post" class="box"><h1>Register</h1><input name="name" placeholder="Name" required><input name="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required>
+<select name="role"><option value="consumer">Consumer</option><option value="bulk">Bulk buyer</option><option value="farmer">Farmer / FPO</option></select>
+<input name="address" placeholder="Address" required><input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+<button type="button" onclick="navigator.geolocation.getCurrentPosition(p=>{lat.value=p.coords.latitude;lng.value=p.coords.longitude;this.textContent='Location saved ✓'})">📍 Use my current location</button><button>Create account</button></form>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<h1>Admin Control Center</h1>
+<div class="grid"><div class="card">GMV<h2>₹{{m.gmv|round}}</h2></div><div class="card">Registered Farmers<h2>{{m.farmers}}</h2></div><div class="card">Active Orders<h2>{{m.active}}</h2></div><div class="card">Total Buyers<h2>{{m.buyers}}</h2></div></div>
+<h2>Recent Transactions &amp; Logistics</h2><table><tr><th>Order</th><th>Date</th><th>Farmer</th><th>Buyer</th><th>Amount</th><th>Payment</th><th>Status</th><th>Route</th></tr>
+{% for o in tx %}<tr><td>#{{o.id}}</td><td>{{o.created}}</td><td>{{o.fname}}</td><td>{{o.bname}}</td><td>₹{{o.total}}</td><td>{{o.payment}}</td><td><span class="pill">{{o.status}}</span></td>
+<td>{% if o.lat and o.flat %}<a target="_blank" href="https://www.google.com/maps/dir/?api=1&origin={{o.flat}},{{o.flng}}&destination={{o.lat}},{{o.lng}}">Track</a>{% endif %}</td></tr>{% endfor %}</table>
+{% endblock %}

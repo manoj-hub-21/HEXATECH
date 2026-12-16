@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}
+<h1>Shop Fresh Produce</h1>
+<div class="chips"><a href="/shop">All</a><a href="/shop?cat=Vegetables">Vegetables</a><a href="/shop?cat=Fruits">Fruits</a><a href="/shop?cat=Grains">Grains</a>
+<form><input name="q" placeholder="Search"><button>Go</button></form></div>
+<div class="grid">{% for p in prods %}{% include "_card.html" %}{% else %}<p>No produce found.</p>{% endfor %}</div>
+{% endblock %}

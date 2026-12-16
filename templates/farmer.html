@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block c %}
+<h1>Farmer Dashboard</h1>
+<div class="grid"><div class="card">Total Earnings<h2>₹{{st.earn}}</h2></div><div class="card">Active Listings<h2>{{st.active}}</h2></div><div class="card">Pending Orders<h2>{{st.pend}}</h2></div><div class="card">Completed<h2>{{st.done}}</h2></div></div>
+<h2>My Listings</h2><table><tr><th>Product</th><th>Stock</th><th>Price</th></tr>{% for p in ps %}<tr><td>{{pic(p,True)}} {{p.name}}</td><td>{{p.stock}} kg</td><td>₹{{'%g'%p.price}}/kg</td></tr>{% endfor %}</table>
+<form method="post" class="box" style="max-width:none"><h3>Add New Produce</h3>
+<div class="row"><div class="prev" id="prev">🌱</div><input name="name" id="pname" list="plist" autocomplete="off" placeholder="Type produce name (photo appears) or pick one below" style="flex:1" required>
+<datalist id="plist">{% for c in catalog %}<option value="{{c.name}}">{% endfor %}</datalist></div>
+<div class="row"><select name="category" id="pcat"><option>Vegetables</option><option>Fruits</option><option>Grains</option></select><input name="price" type="number" step="0.5" placeholder="₹/kg" required><input name="stock" type="number" placeholder="Stock kg" required><button>+ Add New Produce</button></div>
+<div class="chips"><button type="button" onclick="tab('')">All</button><button type="button" onclick="tab('Vegetables')">Vegetables</button><button type="button" onclick="tab('Fruits')">Fruits</button><button type="button" onclick="tab('Grains')">Grains</button></div>
+<div class="pick">{% for c in catalog %}<div class="pi" data-n="{{c.name}}" data-c="{{c.category}}">{% if c.img %}<img src="{{c.img}}" alt="{{c.name}}">{% else %}<span>{{c.emoji}}</span>{% endif %}<small>{{c.name}}</small></div>{% endfor %}</div></form>
+<script>
+const C={{catalog|tojson}},$=i=>document.getElementById(i);
+const find=v=>{v=v.toLowerCase();return C.filter(c=>v.includes(c.name.toLowerCase())).sort((a,b)=>b.name.length-a.name.length)[0]};
+const show=c=>{$('prev').innerHTML=c?(c.img?'<img src="'+c.img+'">':c.emoji):'🌱'};
+$('pname').addEventListener('input',()=>{const c=find($('pname').value);show(c);if(c)$('pcat').value=c.category});
+document.querySelectorAll('.pi').forEach(e=>e.onclick=()=>{$('pname').value=e.dataset.n;$('pcat').value=e.dataset.c;show(find(e.dataset.n));$('pname').focus()});
+function tab(k){document.querySelectorAll('.pi').forEach(e=>e.style.display=(!k||e.dataset.c==k)?'':'none')}
+</script>
+<h2>Demand Forecast <small>(7-day moving average, Pandas)</small></h2>
+{% for p,f in fc %}<div class="bar"><span>{{p.name}}</span><i style="width:{{f*8}}px"></i> {{f}} kg/day · ~{{(f*7)|round}} kg next week</div>{% endfor %}
+<h2>Orders</h2><table><tr><th>#</th><th>Buyer</th><th>Total</th><th>Status</th><th>Delivery</th></tr>
+{% for o in os %}<tr><td>{{o.id}}</td><td>{{o.bname}}</td><td>₹{{o.total}}</td><td><form method="post" action="/farmer/order/{{o.id}}"><select name="status" onchange="this.form.submit()">{% for s in STATUS %}<option {{'selected' if s==o.status}}>{{s}}</option>{% endfor %}</select></form></td>
+<td>{% if o.lat %}<a href="{{gdir(o.lat,o.lng)}}" target="_blank">Directions</a>{% endif %}</td></tr>{% endfor %}</table>
+<h2>Delivery Route</h2><a class="btn" href="/farmer?route=1">Suggest best route</a>
+{% if route %}<ol>{% for s in route.stops %}<li>Order #{{s.id}} · {{s.bname}} · {{s.address}}</li>{% endfor %}</ol><p>Total ≈ {{route.km}} km (straight-line) · <a href="{{route.link}}" target="_blank">Open full route in Google Maps</a></p>{% endif %}
+{% endblock %}
